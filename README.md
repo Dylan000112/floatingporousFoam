@@ -1,136 +1,95 @@
-# FloatingPorousFoam
-
-![OpenFOAM Version](https://img.shields.io/badge/OpenFOAM-v2206-blueviolet.svg)
-![Status](https://img.shields.io/badge/Maintenance-Active-green.svg)
-
 <p align="center">
-  <img src="./doc/DeformationMesh_Mooring.png" alt="Moored Floating Porous Structure" width="45%">
-  <img src="./doc/Resolved.png" alt="Fully Resolved Porous Structure" width="45%">
+  <img src="./doc/readme/banner.svg" width="100%" alt="FloatingPorousFoam · OpenFOAM v2206 · Waves, currents and floating porous structures">
 </p>
 
 <p align="center">
-  <b>A specialized OpenFOAM library for simulating the interaction between waves, currents, and floating porous structures.</b>
+  <a href="#features">Features</a> &nbsp; · &nbsp;
+  <a href="#installation">Installation</a> &nbsp; · &nbsp;
+  <a href="#tutorials">Tutorials</a> &nbsp; · &nbsp;
+  <a href="#experimental-data">Experimental data</a> &nbsp; · &nbsp;
+  <a href="#publications">Publications</a>
 </p>
 
+**FloatingPorousFoam** uses OpenFOAM to simulate wave and current loads on porous structures and predict their motion. Applications include floating breakwaters, aquaculture cages, permeable barriers and porous membranes.
 
+## Features
 
----
-
-## 📋 Table of Contents
-- [Description](#-description)
-- [Features](#-features)
-- [Prerequisites](#-prerequisites)
-- [Installation](#-installation)
-- [Usage & Configuration](#-usage--configuration)
-- [Experimental Data](#-experimental-data)
-- [Publications](#-publications)
-- [Acknowledgements](#-acknowledgements)
-
----
-
-## 📖 Description
-
-**FloatingporousFoam** is an open-source solver developed to address the complex hydrodynamics of porous structures in marine environments. It extends the capabilities of standard OpenFOAM solvers to handle porous structure motion, high-fidelity flow resolution, and coupling with mooring dynamics.
-
-This library is particularly useful for **coastal engineering applications**, such as:
-*   Floating porous breakwaters
-*   Aquaculture cages
-*   Permeable marine barriers
-*   Porous membranes
-
----
-
-
-## ✨ Features
-
-<table align="center">
+<table width="100%">
   <tr>
-    <td align="center" width="33%">
-      <img src="./doc/Fig/WC.png" alt="Wave-current coupling" width="250"><br>
-      <br><b>Wave-current coupling</b>
+    <td width="33%" align="center" valign="top">
+      <img src="./doc/readme/waves.svg" width="264" alt=""><br>
+      <strong>Waves &amp; currents</strong><br>
+      Wave generation with olaFlow
     </td>
-    <td align="center" width="33%">
-      <img src="./doc/Fig/Porous.png" alt="Porous media dynamics" width="250"><br>
-      <br><b>Porous media dynamics</b>
+    <td width="33%" align="center" valign="top">
+      <img src="./doc/readme/pores.svg" width="264" alt=""><br>
+      <strong>Porous flow</strong><br>
+      Volume averaging and LES
     </td>
-    <td align="center" width="33%">
-      <img src="./doc/Fig/6DoF.png" alt="Rigid body 6DoF" width="250"><br>
-      <br><b>Rigid body 6DoF</b>
+    <td width="33%" align="center" valign="top">
+      <img src="./doc/readme/motion.svg" width="264" alt=""><br>
+      <strong>Body motion</strong><br>
+      Six degrees of freedom
     </td>
   </tr>
   <tr>
-    <td align="center" width="33%">
-      <img src="./doc/Fig/MPI.png" alt="High performance" width="250"><br>
-      <br><b>High performance</b>
+    <td width="33%" align="center" valign="top">
+      <img src="./doc/readme/mesh.svg" width="264" alt=""><br>
+      <strong>Moving meshes</strong><br>
+      Deforming and overset grids
     </td>
-    <td align="center" width="33%">
-      <img src="./doc/Fig/Mooring.png" alt="Mooring system" width="250"><br>
-      <br><b>Mooring system</b>
+    <td width="33%" align="center" valign="top">
+      <img src="./doc/readme/mooring.svg" width="264" alt=""><br>
+      <strong>Mooring</strong><br>
+      Dynamic line forces
     </td>
-    <td align="center" width="33%">
-      <img src="./doc/Fig/Overset.png" alt="Dynamic/overset mesh" width="250"><br>
-      <br><b>Dynamic/overset mesh</b>
+    <td width="33%" align="center" valign="top">
+      <img src="./doc/readme/mpi.svg" width="264" alt=""><br>
+      <strong>Parallel runs</strong><br>
+      MPI domain decomposition
     </td>
   </tr>
 </table>
 
-* **Porous Structure Motion**: Simulation of 6-DoF porous body kinematics under wave and current loads.
-* **Versatile Mesh Adapters**: Support for **Dynamic Mesh** and **Overset Mesh** topologies to handle large-amplitude body motions.
-* **Mooring System Coupling**: Integration with `foamMooring` for transient dynamic restoring force computation.
-* **MPI Parallel Acceleration**: Distributed computing architecture design for large-scale hydrodynamic mesh simulations.
-* **Internal Flow & Dissipation Mapping**: Resolution of intra-pore velocity fields and quantification of turbulent energy dissipation.
-* **Fully Resolved Models**: Pore-scale simulation of flow through and around explicit porous skeleton geometries.
----
+## Installation
 
+| Dependency | Version | Purpose |
+| --- | --- | --- |
+| [OpenFOAM](https://www.openfoam.com/) | `v2206` | Tested build environment |
+| [olaFlow](https://github.com/phicau/olaFlow) | Latest | Wave generation and absorption |
+| [foamMooring](https://gitlab.com/hfchen20/foamMooring) | `master` | Required only for moored cases |
 
-## 🛠 Prerequisites
-
-Before installing, ensure the following libraries are present in your environment.
-
-| Dependency | Version | Link | Notes |
-| :--- | :--- | :--- | :--- |
-| **OpenFOAM** | `v2206` | [OpenFOAM.com](https://www.openfoam.com/) | **Strictly tested on v2206**. |
-| **olaFlow** | Latest | [GitHub](https://github.com/phicau/olaFlow) | Required for wave generation/absorption. |
-| **foamMooring**| Master | [GitLab](https://gitlab.com/hfchen20/foamMooring) | Required only for moored cases. |
-
----
-
-## 🚀 Installation
-
-### 1. Download Source Code
-Clone this repository or copy the source folder to your OpenFOAM user directory (`$WM_PROJECT_USER_DIR`).
+With the OpenFOAM environment loaded, clone the repository and build the libraries and solvers.
 
 ```bash
-# Option A: Git Clone (Recommended)
-cd $WM_PROJECT_USER_DIR
+cd "$WM_PROJECT_USER_DIR"
 git clone https://github.com/Dylan000112/floatingporousFoam.git
-
-# Option B: Manual Copy
-cp -r floatingporousFoam $WM_PROJECT_USER_DIR/
-```
-
-### 2. Compile
-Navigate to the directory and execute the make script.
-
-```bash
-cd $WM_PROJECT_USER_DIR/floatingporousFoam
-
-# Clean previous builds (optional)
-./Allwclean
-
-# Compile library and solvers
+cd floatingporousFoam
 ./Allwmake
 ```
 
----
+For a manual installation, copy the source folder into `$WM_PROJECT_USER_DIR` and run `./Allwmake` inside it. To clean a previous build, run `./Allwclean` before rebuilding.
 
-## 💻 Usage & Configuration
+## Tutorials
 
-### 1. ControlDict Setup
-You must load the appropriate libraries in `system/controlDict` depending on your simulation strategy.
+The 2D breakwater cases use a volume-averaged force model. Use the 3D pore-resolved case to study velocity and turbulent dissipation between individual spheres.
 
-#### A. For Dynamic Mesh Cases
-Use this configuration for standard mesh deformation:
+| Case | Examples |
+| --- | --- |
+| Floating breakwater · 2D | [Mesh deformation](./tutorials/PFB_2D_DeformationMesh/) · [Overset mesh](./tutorials/PFB_2D_OversetMesh/) · [Mooring](./tutorials/PFB_2D_Mooring/) |
+| Irregular waves · 3D | [Mesh deformation](./tutorials/Irregular_wave_3D_DeformationMesh/) · [Overset mesh](./tutorials/Irregular_wave_3D_OversetMesh/) |
+| Pore-scale flow · 3D | [Resolved LES](./tutorials/PFB_3D_Resolved_LES/) |
+| Validation | [Force balance](./tutorials/Force_validation%28channel%29/) · [Empty flume](./tutorials/WC_EmptyFlume_3D/) |
+
+Each [tutorial](./tutorials/) includes a `runCase` script. Check the processor count and use a fresh copy, as some scripts call `cleanCase` first.
+
+<details>
+<summary><strong>Mesh configuration</strong> · Libraries for <code>system/controlDict</code></summary>
+
+For overset tutorials, edit `background/system/controlDict`. For deforming meshes, edit `system/controlDict` in the case directory.
+
+**Deforming mesh**
+
 ```cpp
 libs
 (
@@ -138,8 +97,8 @@ libs
 );
 ```
 
-#### B. For Overset Mesh Cases
-Use this configuration when using overset (chimera) meshes:
+**Overset mesh**
+
 ```cpp
 libs
 (
@@ -148,26 +107,35 @@ libs
 );
 ```
 
-### 2. Running the Solver
-Run the simulation using the custom solver:
+</details>
+
+For a prepared moving-mesh case, run the solver from the case directory.
 
 ```bash
 porousolaDyMFlow
 ```
 
----
-## 🧪 Experimental Data
+<details>
+<summary><strong>Simulation examples</strong> · Moored structure and pore-resolved sphere array</summary>
 
-Experimental measurements and videos are available for two studies on the hydrodynamics of porous floating structures.
+<p align="center">
+  <img src="./doc/DeformationMesh_Mooring.png" alt="Velocity magnitude around a moored porous structure" width="53%">
+  <img src="./doc/Resolved.png" alt="Velocity magnitude around a pore-resolved sphere array" width="43%">
+</p>
 
-| Dataset | Experiments | Tests | Download |
+</details>
+
+## Experimental data
+
+| Dataset | Experiments | Tests | Download (ZIP) |
 | --- | --- | ---: | --- |
-| [POF1 (2024)](https://github.com/Dylan000112/floatingporousFoam/releases/tag/POF1) | Towing and regular wave tests on fixed, freely floating and taut-moored structures | 23 | [Data](https://github.com/Dylan000112/floatingporousFoam/releases/download/POF1/Experimental_data.zip) · [Videos](https://github.com/Dylan000112/floatingporousFoam/releases/download/POF1/Experimental_videos.zip) |
-| [POF2 (2026)](https://github.com/Dylan000112/floatingporousFoam/releases/tag/POF2) | Regular wave tests on rectangular and π-shaped porous floating breakwaters | 38 | [Data](https://github.com/Dylan000112/floatingporousFoam/releases/download/POF2/Experimental_data.zip) · [Videos](https://github.com/Dylan000112/floatingporousFoam/releases/download/POF2/Experimental_videos.zip) |
+| [POF1 (2024)](https://github.com/Dylan000112/floatingporousFoam/releases/tag/POF1) | Towing, fixed, free-floating and taut-moored tests | 23 | [Data](https://github.com/Dylan000112/floatingporousFoam/releases/download/POF1/Experimental_data.zip) · [Videos](https://github.com/Dylan000112/floatingporousFoam/releases/download/POF1/Experimental_videos.zip) |
+| [POF2 (2026)](https://github.com/Dylan000112/floatingporousFoam/releases/tag/POF2) | Rectangular and π-shaped floating breakwaters | 38 | [Data](https://github.com/Dylan000112/floatingporousFoam/releases/download/POF2/Experimental_data.zip) · [Videos](https://github.com/Dylan000112/floatingporousFoam/releases/download/POF2/Experimental_videos.zip) |
 
 Use the test IDs below to locate the data folders and available videos. Each tab-separated measurement file has its own time column (`time_s`, in seconds). Column headings include units.
 
-### POF1 – Hydrodynamic forces and motions of porous structures made of uniform spheres
+<details>
+<summary><strong>POF1</strong> · Forces and motions of sphere arrays · 23 tests</summary>
 
 The dataset covers towing in still water and regular wave tests with fixed, freely floating and taut-moored models.
 
@@ -177,8 +145,7 @@ The dataset covers towing in still water and regular wave tests with fixed, free
 - `Motion_3DOF.txt` — Surge and heave (m) and pitch (degrees).
 - `Mooring_Force.txt` — Mooring force (N).
 
-<details>
-<summary>Test conditions (23 tests)</summary>
+**Test conditions**
 
 | Test ID | Series | Model | Depth (m) | Towing speed (m/s) | Wave period (s) | Incident wave height (m) |
 | --- | --- | :---: | ---: | ---: | ---: | ---: |
@@ -208,15 +175,15 @@ The dataset covers towing in still water and regular wave tests with fixed, free
 
 </details>
 
-### POF2 – Wave attenuation and heave of rectangular and π-shaped porous floating breakwaters
+<details>
+<summary><strong>POF2</strong> · Wave attenuation and heave · 38 tests</summary>
 
 Two pile-guided breakwaters were tested in regular waves with only heave allowed. Model A has a rectangular cross-section and Model B a π-shaped cross-section.
 
 - `Motion_1DOF.txt` — Heave (m) measured by tracking a marker on the model in the videos.
 - `WG.txt` — Surface elevation (m) at WG1–WG6. Estimated gauge positions relative to the breakwater centre are −2.30, −2.00, −1.50, +2.00, +2.30 and +2.80 m, respectively, with positive values downstream.
 
-<details>
-<summary>Test conditions (38 tests)</summary>
+**Test conditions**
 
 Water depth was 0.60 m throughout. The RWT series varied wave period and the RWs series varied wave steepness.
 
@@ -248,18 +215,18 @@ Water depth was 0.60 m throughout. The RWT series varied wave period and the RWs
 
 </details>
 
----
+## Publications
 
-## 📚 Publications
+If you use the solver or experimental data, please cite the relevant study.
 
-If you use this code or methodology in your research, please consider citing our work:
+**[Numerical modeling of wave interaction with a porous floating structure consisting of uniform spheres](https://doi.org/10.1063/5.0222161)**  
+Dong, Y., Tan, W., Chen, H. & Yuan, J. (2024). *Physics of Fluids*, **36** (8), 087133.
 
-* **Dong, Y.**, Tan, W., Chen, H., & Yuan, J. (2024). Numerical modeling of wave interaction with a porous floating structure consisting of uniform spheres. *Physics of Fluids*, 36(8), 087133. [![DOI](https://img.shields.io/badge/DOI-10.1063%2F5.0222161-blue.svg)](https://doi.org/10.1063/5.0222161)
+**[Wave attenuation mechanism and geometry optimization of a π-shaped porous floating breakwater: A numerical study](https://doi.org/10.1063/5.0324644)**  
+Dong, Y., Dai, J., Pan, Y. & Yuan, J. (2026). *Physics of Fluids*, **38** (5), 055140.
 
-* **Dong, Y.**, Dai, J., Pan, Y., & Yuan, J. (2026). Wave attenuation mechanism and geometry optimization of a π-shaped porous floating breakwater: A numerical study. *Physics of Fluids*, 38(5), 055140. [![DOI](https://img.shields.io/badge/DOI-10.1063%2F5.0324644-blue.svg)](https://doi.org/10.1063/5.0324644)
-
-
-BibTeX Citation:
+<details>
+<summary><strong>BibTeX</strong> · Both articles</summary>
 
 ```bibtex
 @article{Dong2024,
@@ -284,14 +251,9 @@ BibTeX Citation:
   doi = {10.1063/5.0324644}
 }
 ```
----
 
-## 👏 Acknowledgements
+</details>
 
-*   **[OpenFOAM](https://openfoam.org/)**: The open source CFD toolbox.
-*   **[olaFlow](https://github.com/phicau/olaFlow)**: Developed by *Higuera et al.* for simulating wave and porous structure interactions.
-*   **[foamMooring](https://gitlab.com/hfchen20/foamMooring/-/tree/master/)**: Developed by *Haifei Chen* for mooring restraints in OpenFOAM.
+## Acknowledgements
 
----
-
-<p align="right">(<a href="#top">back to top</a>)</p>
+This project builds on [OpenFOAM](https://www.openfoam.com/), [olaFlow](https://github.com/phicau/olaFlow) by Higuera et al. and [foamMooring](https://gitlab.com/hfchen20/foamMooring) by Haifei Chen.
